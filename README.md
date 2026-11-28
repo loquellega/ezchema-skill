@@ -9,7 +9,7 @@ Le cuentas a Claude la obra, el concepto o el espacio, y te entrega:
 - **un archivo `.json`** que se abre en Ezchema con **Abrir**, y
 - **un enlace «Abrir en Ezchema»** que abre el proyecto directo en el navegador, listo para editar. El proyecto va comprimido dentro del enlace: no se guarda en ningún servidor.
 
-Ezchema se usa gratis en **https://hectorcruz.com.mx/app/esquema/** (el enlace necesita la v0.44 o más nueva).
+Ezchema se usa gratis en **https://hectorcruz.com.mx/app/ezchema/** (el enlace necesita la v0.44 o más nueva; la v0.45 copia enlaces con esta dirección).
 
 ## Qué sabe hacer
 
@@ -19,7 +19,7 @@ Ezchema se usa gratis en **https://hectorcruz.com.mx/app/esquema/** (el enlace n
 | **Proyección en un espacio** | «Cuarto de 5 × 5 × 3.2 m, dos proyectores 1080p de throw 1.2 a una esquina» | Distancia y posición de cada proyector, tamaño de imagen, brillo, zona de sombra, **lienzo en px para motion graphics**, y el proyecto con muros extruidos y proyectores ya apuntados en la Previz |
 
 Ejemplo listo para abrir (Ezchema v0.44+):
-https://hectorcruz.com.mx/app/esquema/?src=https://raw.githubusercontent.com/loquellega/ezchema-skill/main/ezchema/ejemplos/cuarto-esquina.json
+https://hectorcruz.com.mx/app/ezchema/?src=https://raw.githubusercontent.com/loquellega/ezchema-skill/main/ezchema/ejemplos/cuarto-esquina.json
 
 ## Instalación
 
@@ -64,6 +64,6 @@ A skill for Claude that builds **[Ezchema](https://github.com/loquellega/ezchema
 
 Two modes: a **device draft** from a script or concept analysis, and **projection in a space** (projector placement, image size, brightness, shadow zone, input canvas in pixels for motion graphics, and a project with extruded walls and aimed projectors).
 
-Install: download `dist/ezchema-skill.zip` and upload it in the Skills section of Claude's settings (code execution on for the projection mode), or copy `ezchema/` to `~/.claude/skills/` in Claude Code. Ezchema runs free at https://hectorcruz.com.mx/app/esquema/ (links need v0.44+). Texts are in Mexican Spanish by default.
+Install: download `dist/ezchema-skill.zip` and upload it in the Skills section of Claude's settings (code execution on for the projection mode), or copy `ezchema/` to `~/.claude/skills/` in Claude Code. Ezchema runs free at https://hectorcruz.com.mx/app/ezchema/ (links need v0.44+). Texts are in Mexican Spanish by default.
 
 Free software under the GPL-3.0. Design, research and development: Héctor Cruz Juárez — https://hectorcruz.com.mx · Alchemy of Meaning collection.

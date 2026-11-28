@@ -7,7 +7,7 @@ Se quitan la bitácora de versiones, hostId, imágenes de proyección (img3), el
 """
 import json, zlib, base64, sys
 
-APP_URL = 'https://hectorcruz.com.mx/app/esquema/'
+APP_URL = 'https://hectorcruz.com.mx/app/ezchema/'
 
 def limpiar(d):
     d = d.get('doc', d)

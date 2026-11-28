@@ -14,13 +14,13 @@
 
 ## 1. Qué produce el skill
 
-**Desde v0.44, además del archivo, un enlace que lo abre directo:** `https://hectorcruz.com.mx/app/esquema/#p=z.<datos>`, donde `<datos>` es el JSON compacto comprimido con deflate sin encabezado (raw, `wbits = -15`) y codificado en base64url sin `=`. Sin compresión se puede usar `#p=j.<base64url del JSON>`. También funciona `?src=<URL de un .json>` (GitHub: se acepta la URL de `blob`). En Python:
+**Desde v0.44, además del archivo, un enlace que lo abre directo:** `https://hectorcruz.com.mx/app/ezchema/#p=z.<datos>`, donde `<datos>` es el JSON compacto comprimido con deflate sin encabezado (raw, `wbits = -15`) y codificado en base64url sin `=`. Sin compresión se puede usar `#p=j.<base64url del JSON>`. También funciona `?src=<URL de un .json>` (GitHub: se acepta la URL de `blob`). En Python:
 
 ```python
 import json, zlib, base64
 raw = json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode()
 c = zlib.compressobj(9, zlib.DEFLATED, -15)
-link = 'https://hectorcruz.com.mx/app/esquema/#p=z.' + base64.urlsafe_b64encode(c.compress(raw) + c.flush()).decode().rstrip('=')
+link = 'https://hectorcruz.com.mx/app/ezchema/#p=z.' + base64.urlsafe_b64encode(c.compress(raw) + c.flush()).decode().rstrip('=')
 ```
 No metas imágenes (`img3`, `logo`, nodos `image`) en el enlace: crecen demasiado.
 

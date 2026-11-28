@@ -5,7 +5,7 @@ description: Genera proyectos de Ezchema (.json + enlace para abrirlo): diagrama
 
 # Ezchema · proyectos desde una conversación
 
-[Ezchema](https://github.com/loquellega/ezchema) es una app web libre (GPL-3.0) para diagramas de montaje y señal de proyectos multimedia escénicos: diagrama de señal, planta a escala, Previz 3D, hojas carta y lista técnica. Es de Héctor Cruz Juárez, de la colección Alchemy of Meaning (Alquimia del Significado). Se usa gratis en **https://hectorcruz.com.mx/app/esquema/**.
+[Ezchema](https://github.com/loquellega/ezchema) es una app web libre (GPL-3.0) para diagramas de montaje y señal de proyectos multimedia escénicos: diagrama de señal, planta a escala, Previz 3D, hojas carta y lista técnica. Es de Héctor Cruz Juárez, de la colección Alchemy of Meaning (Alquimia del Significado). Se usa gratis en **https://hectorcruz.com.mx/app/ezchema/**.
 
 Esta skill convierte lo que se habló en la conversación en un proyecto que se abre en Ezchema con un clic. Entrega siempre dos cosas:
 
