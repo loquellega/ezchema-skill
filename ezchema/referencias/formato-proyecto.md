@@ -1,7 +1,7 @@
 # Ezchema · Formato de proyecto para generar borradores
 
 **Para:** el skill que convierte el análisis de un texto (obra, guion, dramaturgia) en un proyecto multimedia de Ezchema.
-**Versión de Ezchema:** v0.44 · Formato de documento `v: 4` · Colección Alchemy of Meaning (Alquimia del Significado), hectorcruz.com.mx.
+**Versión de Ezchema:** v0.47 · Formato de documento `v: 4` · Colección Alchemy of Meaning (Alquimia del Significado), hectorcruz.com.mx.
 
 ## 0. Cambios para el skill desde la versión anterior de este documento
 
@@ -138,7 +138,7 @@ Los elementos de planta no se mueven. Sirve si el skill no calcula posiciones, p
 ```json
 {"nombre":"", "compania":"", "disenador":"Héctor Cruz Juárez", "venue":"", "fecha":"AAAA-MM-DD", "version":"borrador 1", "contacto":"", "descripcion":"", "logo":""}
 ```
-`descripcion` aparece en la lista técnica y en el PDF; conviene un párrafo claro sobre qué es el dispositivo, cómo se opera y qué debe contemplar el teatro. `logo` es un dataURL de imagen o vacío.
+`codigo` (v0.46, opcional) es el folio del proyecto, por ejemplo `EZ-27-003`: cada hoja impresa lleva código · número de hoja · versión. `descripcion` aparece en la lista técnica y en el PDF; conviene un párrafo claro sobre qué es el dispositivo, cómo se opera y qué debe contemplar el teatro. `logo` es un dataURL de imagen o vacío.
 
 ## 5. Nodos
 
@@ -202,7 +202,7 @@ Calcula la imagen con el throw ratio y alimenta la Previz.
 - Va con `noList: true` porque normalmente la tarjeta del diagrama (`proj-*`) es la que se cuenta.
 - **En planta:** `dist` (m, distancia horizontal a la imagen), `ang` (dirección), `zoom` (0–100), `lens`, `trMin`, `trMax`, `lm`, `aspect` (`16:9`, `16:10` o `4:3`).
 - **En la Previz:** `h3` (altura de la lente en m), `tilt` (inclinación en grados, positivo hacia arriba), `lsv` y `lsh` (lens shift vertical y horizontal en %).
-- **Contenido:** `src3` puede ser `patron`, `imagen` o `video`. `img3` es un dataURL JPG de 2048 px como máximo. El video no se guarda.
+- **Contenido:** `src3` puede ser `patron`, `imagen`, `video` o `vivo` (v0.47). `img3` es un dataURL JPG de 2048 px como máximo. El video no se guarda. Con `vivo`, `cam3` guarda el nombre de la cámara (webcam o cámara virtual: NDI Webcam, SpoutCam, OBS); vacío usa la primera disponible. El skill normalmente deja `patron`.
 - **Resolución (v0.43):** `resX`, `resY` en px (por ejemplo 1920 y 1080). Si están, la proporción de la imagen sale de ellas y `aspect` se ignora.
 - **Apuntar (v0.43):** `aim` = `id` de un muro (`sh-line` o path abierto con `m3: "muro"`). Ezchema mantiene el proyector perpendicular a ese muro y calcula `ang` y `dist` desde la posición `x`, `y`; basta colocar el proyector frente al muro. Para que la imagen arranque en una esquina, el centro del proyector va a medio ancho de imagen del extremo del muro.
 - **Lienzo de entrada (v0.43):** `cvg` (nombre del lienzo; mismo texto en los proyectores que forman una sola imagen), `cvo` (orden de izquierda a derecha, 1, 2, 3…) y `blend` (px de traslape con el proyector anterior; 0 en esquinas). Ezchema suma el lienzo total, marca esquinas y zonas de blending, y genera la hoja del mapa y el PNG plantilla para motion.
@@ -287,6 +287,8 @@ La regla va en ese orden y gana la primera coincidencia. Ojo: "Video compuesto B
 - `x` e `y` son la esquina superior izquierda de la hoja en el lienzo.
 - Tamaño: carta vertical = 816 × 1056 px (la predeterminada); carta horizontal = 1056 × 816 px, solo si se pide.
 - Una hoja con `skip: true` no se exporta.
+- Una hoja `tabloide` con `split2: true` se imprime partida en dos cartas, con marcas de unión (v0.46).
+- **Planta que no cabe:** elige `scale` para que la planta, con los tiros completos de los proyectores (`dist` × `scale`), quepa en el área útil de su hoja; si no cabe a 37.8 (1:100) en carta vertical, usa para la planta una hoja `tabloide` horizontal. En Ezchema, «Encajar planta en esta hoja» lo hace solo.
 - El PDF de hojas exporta, en orden, lo que cae dentro de cada una, con el cuadro de datos del proyecto.
 
 ## 8. Pantalla en planta ↔ tarjeta del diagrama

@@ -31,6 +31,16 @@ Si un pedido trae las dos cosas (obra + medidas del espacio), haz B para la plan
 
 Si no hay ejecución de código, arma el JSON a mano con la referencia, revisa con la lista de «Validación» de la referencia y entrega solo el archivo (sin enlace); dilo.
 
+## Actualizar un proyecto que ya existe
+
+Cuando la persona adjunta un `.json` exportado de Ezchema (o el borrador anterior) y pide cambios:
+
+1. **Parte de ese archivo**, no de cero: conserva `id`, posiciones, capas, hojas y todo lo que no se pidió cambiar.
+2. **Cambia solo lo pedido** y lo que ese cambio arrastra (puertos, cables, notas, descripción).
+3. **Sube la versión:** `project.version` pasa al siguiente número (`borrador 2`, `borrador 3`…). Nunca repitas un número.
+4. **`hostId`:** consérvalo solo si venía en el archivo (así «Guardar en servidor» actualiza el mismo proyecto); nunca lo inventes. Deja `versions` como venía.
+5. Valida, genera el enlace y di en una lista corta qué cambió.
+
 ## Modo A · Borrador del dispositivo
 
 1. **Recoge** de la conversación: nombre, compañía, equipo creativo, foro, fechas y, del análisis, las necesidades visuales (superficies, proyecciones, pantallas, cámaras, interacción, luz, elenco).
@@ -45,6 +55,8 @@ Puntos que más se olvidan:
 - Puertos: solo los que se usan; los cables apuntan al **índice** del puerto. `a` siempre `out`, `b` siempre `in`.
 - Proyector: tarjeta `proj-*` en la señal + `beamer` en planta (`noList: true`), con los mismos `lm`, `trMin`, `trMax`. Pantallas: par `link` / `link3`.
 - Más de 10 tarjetas en una hoja: `"fold": "c"` (compactas) en las secundarias; más de 16, además `"ns": 0.85`.
+- **La planta cabe completa en su hoja, con los tiros.** Mide la caja de la planta incluyendo cada haz (de la lente hasta la imagen: `dist` × `scale` px, con el ancho de imagen `dist / throw` en el extremo) y elige `scale` entre 75.59 (1:50), 50.39 (1:75), 37.8 (1:100), 25.2 (1:150), 18.9 (1:200), 15.12 (1:250) o 12.6 (1:300): la más grande en la que cabe en el área útil de la hoja (carta vertical: 702 × 933 px). Si no cabe a 1:100 en carta, la hoja de planta va en doble carta horizontal (`"size":"tabloide","orient":"h"`, 1632 × 1056 px, área útil 1518 × 933) con `"split2": true` para imprimirla en dos cartas. Recorre las hojas que estén a su derecha para que no se encimen. En Ezchema, «Encajar planta en esta hoja» hace el ajuste fino.
+- `project.codigo` (folio, por ejemplo `EZ-27-003`) si la persona lo da; sale en el pie de cada hoja.
 - Nota de título siempre: `# Nombre` + 2–4 viñetas. Escenas como viñetas `- Escena · imagen · recurso`.
 - Nada de `hostId`, `versions` con contenido, `logo` con imagen ni `v3`.
 
@@ -92,5 +104,5 @@ Español de México (o el idioma de la conversación) y **solo caracteres seguro
 
 - `<slug>.json` (slug en minúsculas, sin acentos, con guiones) y el enlace como `[Abrir en Ezchema](…)`.
 - Mensaje breve: qué lleva (equipos, superficies, cables, hojas), **por confirmar**, y qué avisará la revisión de Ezchema (cables sin largo o largos, imagen que no cubre, traslapes DMX).
-- El enlace necesita Ezchema v0.44 o más nueva. Si mide más de ~8000 caracteres, recomienda mandar el `.json` en lugar del enlace.
+- El archivo se abre en Ezchema v0.47 o más nueva (campos de v0.46–v0.47: `scale` 15.12 y 12.6, `split2`, `codigo`, `src3: "vivo"`); el enlace necesita v0.44 o más nueva. Si mide más de ~8000 caracteres, recomienda mandar el `.json` en lugar del enlace.
 - Para editar en equipo: cada persona abre el enlace o el archivo, edita y guarda con **Guardar**; no hay edición simultánea.
